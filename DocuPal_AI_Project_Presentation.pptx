@@ -1,0 +1,439 @@
+# DocuPal AI - Intelligent Document Analysis Platform
+
+## Slide 1: Title Slide
+**DocuPal AI**
+*Intelligent Document Analysis Platform*
+
+Presented by: [Your Name]
+Date: [Current Date]
+
+---
+
+## Slide 2: Project Overview
+**What is DocuPal AI?**
+- An advanced RAG (Retrieval-Augmented Generation) system
+- AI-powered document analysis and question-answering platform
+- Built with modern web technologies and machine learning
+- Designed for efficient PDF processing and intelligent responses
+
+**Key Features:**
+- Upload and analyze PDF documents
+- Ask questions about document content
+- Get accurate, context-aware responses
+- User-friendly web interface
+
+---
+
+## Slide 3: Technology Stack
+**Frontend:**
+- React 18 with TypeScript
+- Vite build tool
+- Tailwind CSS for styling
+- Shadcn UI components
+- React Hook Form for form management
+
+**Backend:**
+- FastAPI (Python)
+- LangChain for LLM integration
+- FAISS for vector storage
+- HuggingFace embeddings
+- Groq LLM API
+- SQLite database
+
+**Infrastructure:**
+- Local development setup
+- Cross-platform compatibility (Windows)
+- Modular architecture
+
+---
+
+## Slide 4: System Architecture
+**High-Level Architecture:**
+
+```
+[User Interface] → [Frontend (React/Vite)]
+                    ↓
+           [Backend API (FastAPI)]
+                    ↓
+    [RAG Pipeline] → [Document Processing]
+                    ↓
+    [Vector Store] → [LLM Response Generation]
+```
+
+**Key Components:**
+1. **Frontend Layer**: User interaction and UI
+2. **API Layer**: RESTful endpoints for communication
+3. **Processing Layer**: PDF parsing and text extraction
+4. **RAG Layer**: Retrieval and generation pipeline
+5. **Storage Layer**: Vector database and file storage
+
+---
+
+## Slide 5: RAG Pipeline Deep Dive
+**Retrieval-Augmented Generation Process:**
+
+1. **Document Ingestion**
+   - PDF upload and parsing
+   - Text extraction using PyPDF2
+   - Document chunking (800 chars with 100 overlap)
+
+2. **Embedding Generation**
+   - HuggingFace sentence-transformers
+   - all-MiniLM-L6-v2 model
+   - Vector representation of text chunks
+
+3. **Vector Storage**
+   - FAISS (Facebook AI Similarity Search)
+   - Efficient similarity search
+   - Local caching for performance
+
+4. **Query Processing**
+   - User question embedding
+   - Similarity search in vector store
+   - Context retrieval (top 4 matches)
+
+5. **Response Generation**
+   - Groq Llama-3.1-8b-instant LLM
+   - Context-aware answer generation
+   - Structured response formatting
+
+---
+
+## Slide 6: Key Features & Capabilities
+**Document Processing:**
+- PDF file upload and validation
+- Automatic text extraction
+- Intelligent chunking for optimal retrieval
+- File caching to prevent reprocessing
+
+**Question Answering:**
+- Natural language queries
+- Context-aware responses
+- Source citation and confidence indicators
+- Structured answer formatting
+
+**User Experience:**
+- Real-time chat interface
+- Conversation history management
+- Responsive design for all devices
+- Intuitive file upload zone
+
+**Technical Features:**
+- Error handling and logging
+- Performance optimization
+- Scalable architecture
+- Security considerations
+
+---
+
+## Slide 7: Frontend Architecture
+**React Component Structure:**
+
+```
+src/
+├── components/
+│   ├── ui/ (Shadcn components)
+│   ├── ChatMessage.tsx
+│   ├── ChatInput.tsx
+│   ├── PDFUploadZone.tsx
+│   ├── ResponseSection.tsx
+│   └── SourceCitation.tsx
+├── hooks/
+│   └── useChat.ts
+├── pages/
+│   └── Index.tsx
+├── services/
+│   └── localStorageService.ts
+└── types/
+    └── chat.ts
+```
+
+**Key Technologies:**
+- TypeScript for type safety
+- React Hooks for state management
+- Custom hooks for API integration
+- Local storage for persistence
+- Responsive UI with Tailwind CSS
+
+---
+
+## Slide 8: Backend Architecture
+**FastAPI Server Structure:**
+
+```
+backend/
+├── main.py (FastAPI server)
+├── models.py (Database models)
+├── database.py (SQLite setup)
+├── auth.py (Authentication)
+├── chat_service.py (Chat management)
+├── rag.py (RAG pipeline)
+└── requirements.txt
+```
+
+**API Endpoints:**
+- `POST /upload/` - PDF file upload
+- `POST /ask/` - Question answering
+- `GET /` - Health check
+- Authentication endpoints (planned)
+
+**Database Schema:**
+- Users table (authentication)
+- Chats table (conversation sessions)
+- Messages table (individual messages)
+
+---
+
+## Slide 9: Development Workflow
+**Setup Process:**
+
+1. **Backend Setup:**
+   ```bash
+   cd backend
+   pip install -r requirements.txt
+   python main.py
+   ```
+
+2. **Frontend Setup:**
+   ```bash
+   cd docupal-ai
+   npm install
+   npm run dev
+   ```
+
+3. **Environment Configuration:**
+   - `.env` file for API keys
+   - Cross-origin resource sharing (CORS)
+   - Development vs production settings
+
+**Development Tools:**
+- VS Code with extensions
+- Git for version control
+- Browser developer tools
+- Postman for API testing
+
+---
+
+## Slide 10: Performance & Optimization
+**Optimization Strategies:**
+
+- **Caching**: SHA-256 fingerprinting to avoid reprocessing identical files
+- **Chunking**: Optimal text chunking for better retrieval accuracy
+- **Vector Search**: FAISS for efficient similarity search
+- **Response Formatting**: Structured output with clear citations
+
+**Performance Metrics:**
+- Fast document processing
+- Low latency responses
+- Efficient memory usage
+- Scalable architecture
+
+**Future Optimizations:**
+- Asynchronous processing
+- Database indexing
+- CDN integration
+- Load balancing
+
+---
+
+## Slide 11: Security Considerations
+**Current Security Measures:**
+- File type validation (PDF only)
+- Size limitations
+- Input sanitization
+- Error handling
+
+**Planned Security Features:**
+- User authentication (JWT)
+- Role-based access control
+- API rate limiting
+- Secure file storage
+- Data encryption
+
+**Best Practices:**
+- Secure API key management
+- Regular dependency updates
+- Input validation and sanitization
+- Logging and monitoring
+
+---
+
+## Slide 12: Testing & Quality Assurance
+**Testing Strategy:**
+- Unit testing for core components
+- Integration testing for API endpoints
+- End-to-end testing for user flows
+- Manual testing for UI/UX
+
+**Quality Assurance:**
+- Code reviews
+- Static analysis tools
+- Performance testing
+- Security audits
+
+**Testing Tools:**
+- Vitest for frontend testing
+- Pytest for backend testing
+- Browser testing tools
+- Load testing frameworks
+
+---
+
+## Slide 13: Deployment & Scalability
+**Current Deployment:**
+- Local development environment
+- Windows-compatible setup
+- Cross-platform scripts
+
+**Future Deployment Options:**
+- Docker containerization
+- Cloud deployment (AWS, GCP, Azure)
+- Kubernetes orchestration
+- CI/CD pipeline integration
+
+**Scalability Considerations:**
+- Horizontal scaling
+- Database optimization
+- Caching strategies
+- Content delivery networks
+
+---
+
+## Slide 14: Project Roadmap
+**Phase 1: Core Features (Completed)**
+- ✅ PDF upload and processing
+- ✅ Question answering system
+- ✅ Basic UI/UX
+- ✅ RAG pipeline implementation
+
+**Phase 2: Enhanced Features (In Progress)**
+- 🔄 User authentication
+- 🔄 Conversation history
+- 🔄 Advanced search capabilities
+- 🔄 Performance optimizations
+
+**Phase 3: Future Enhancements**
+- ⬜ Multi-document analysis
+- ⬜ Export functionality
+- ⬜ Mobile application
+- ⬜ Advanced analytics
+
+---
+
+## Slide 15: Challenges & Solutions
+**Technical Challenges:**
+- Dependency compatibility issues
+- Large file processing
+- Response accuracy optimization
+- Performance tuning
+
+**Solutions Implemented:**
+- Dependency version management
+- Efficient chunking strategies
+- Prompt engineering
+- Caching mechanisms
+
+**Lessons Learned:**
+- Importance of version compatibility
+- Value of modular architecture
+- Need for comprehensive testing
+- Benefits of iterative development
+
+---
+
+## Slide 16: Demo & Usage
+**How to Use DocuPal AI:**
+
+1. **Upload a PDF Document**
+   - Click the upload zone or drag & drop
+   - Wait for processing completion
+
+2. **Ask Questions**
+   - Type your question in the chat input
+   - Get context-aware responses
+
+3. **Review Results**
+   - See structured answers
+   - Check source citations
+   - Evaluate confidence levels
+
+**Example Use Cases:**
+- Research paper analysis
+- Legal document review
+- Technical documentation
+- Educational materials
+
+---
+
+## Slide 17: Team & Contributions
+**Project Team:**
+- [Your Name] - Full-stack development
+- [Contributor Names] - Additional contributors
+
+**Contributions:**
+- System architecture design
+- Frontend and backend development
+- RAG pipeline implementation
+- UI/UX design
+- Testing and quality assurance
+
+**Special Thanks:**
+- Open-source community
+- Documentation contributors
+- Tool maintainers
+
+---
+
+## Slide 18: Conclusion & Q&A
+**Project Summary:**
+DocuPal AI is a comprehensive document analysis platform that leverages cutting-edge AI technologies to provide intelligent, context-aware responses to user queries about PDF documents.
+
+**Key Achievements:**
+- Successful implementation of RAG pipeline
+- User-friendly interface
+- Robust backend architecture
+- Scalable design
+
+**Future Vision:**
+- Enhanced AI capabilities
+- Expanded document formats
+- Advanced analytics features
+- Enterprise deployment
+
+**Questions & Discussion**
+Thank you for your attention!
+
+---
+
+## Slide 19: Contact Information
+**Project Repository:**
+[GitHub/GitLab URL]
+
+**Contact:**
+- Email: [your.email@example.com]
+- LinkedIn: [LinkedIn Profile]
+- Portfolio: [Portfolio URL]
+
+**Feedback:**
+We welcome your suggestions and feedback!
+
+---
+
+## Slide 20: Appendix - Technical Details
+**API Documentation:**
+Available at: http://localhost:8000/docs (when running)
+
+**System Requirements:**
+- Python 3.8+
+- Node.js 16+
+- 4GB RAM minimum
+- Modern web browser
+
+**Dependencies:**
+- Frontend: React, Vite, Tailwind CSS
+- Backend: FastAPI, LangChain, FAISS
+- LLM: Groq API
+- Embeddings: HuggingFace
+
+**License:**
+[Specify your license type]

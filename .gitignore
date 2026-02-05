@@ -1,0 +1,183 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache
+.cache/
+.nyc_output/
+coverage/
+.coverage
+*.lcov
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Vite
+dist/
+.vite/
+
+# Testing
+coverage/
+*.lcov
+
+# Typescript
+*.tsbuildinfo
+
+# Uploads and temporary files
+uploaded_files/
+.indices/
+.temp/
+tmp/
+
+# Local configuration
+config.local
+settings.local
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Compiled files
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Editor files
+*.sublime-project
+*.sublime-workspace
+
+# Package manager
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build artifacts
+out/
+build/
+.release/
+
+# Runtime data
+.pid
+.seed
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# Grunt intermediate storage
+.grunt
+
+# Bower dependency directory
+bower_components/
+
+# Composer
+composer.phar
+/vendor/
+
+# Sass
+.sass-cache/
+*.scssc
+
+# IntelliJ
+*.iml
+*.iws
+*.ipr
+.out/
+
+# Vim
+*.sw[op]
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Meteor
+.meteor/local/
+
+# MongoDB
+data/
+*.json
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.tmp
+*.temp
